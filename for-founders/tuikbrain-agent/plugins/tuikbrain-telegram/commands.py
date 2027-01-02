@@ -280,9 +280,10 @@ def render_loops_view(loops: list[dict[str, Any]], *, chat_id: str = "") -> str:
     displayed = mine_shown + theirs_shown
     _state.store_open_loops(chat_id, displayed)
 
-    lines = [_i18n.t("loops_header", count=len(loops))]
+    lines = [_i18n.t("loops_header", count=len(loops)).rstrip(), ""]
     if mine_shown:
         lines.append(_i18n.t("loops_mine"))
+        lines.append("")
         for lp in mine_shown:
             lid = lp.get("id") or ""
             title = _text_utils.sanitize_md_inline(str(lp.get("title") or "").strip())
@@ -293,6 +294,7 @@ def render_loops_view(loops: list[dict[str, Any]], *, chat_id: str = "") -> str:
             lines.append("")
     if theirs_shown:
         lines.append(_i18n.t("loops_theirs"))
+        lines.append("")
         for lp in theirs_shown:
             lid = lp.get("id") or ""
             title = _text_utils.sanitize_md_inline(str(lp.get("title") or "").strip())
@@ -300,7 +302,8 @@ def render_loops_view(loops: list[dict[str, Any]], *, chat_id: str = "") -> str:
             due = f" (due {lp['due_date']})" if lp.get("due_date") else ""
             lines.append(f"• `{lid}` **{title}**{person}{due}")
 
-    lines.append(_i18n.t("loops_tap_hint"))
+    lines.append("")
+    lines.append(_i18n.t("loops_tap_hint").lstrip("\n"))
     return "\n".join(lines)
 
 
@@ -362,6 +365,30 @@ def _lookup_cached_loop_title(chat_id: str, lid: int) -> str:
 async def cmd_loops(args: str = "", *, chat_id: str = "") -> str:
     tokens = args.strip().split()
     sub = tokens[0].lower() if tokens else "list"
+    if sub in {"clear", "dismiss"} and (
+        sub == "clear" or (len(tokens) >= 2 and tokens[1].lower() in {"all", "stale"})
+    ):
+        target_tok = tokens[1].lower() if len(tokens) >= 2 else "all"
+        is_stale = target_tok == "stale"
+        days = 30 if is_stale else 0
+        summary = "Dismiss all open follow-ups older than 30 days" if is_stale else "Dismiss all open follow-ups"
+        entry = _remove_approval().queue_pending_removal(
+            PROFILE_DIR,
+            kind="dismiss_loops_bulk",
+            summary=f"{summary} (reversible via /undo)",
+            button_label="Clear Follow-ups",
+            args={"scope": "stale" if is_stale else "all", "older_than_days": days},
+            chat_id=chat_id,
+            attached=True,
+        )
+        approval_rows = _remove_approval().build_approval_button_rows([entry], profile_dir=PROFILE_DIR)
+        _state.store_dynamic_button_rows("loop_dismiss", chat_id, approval_rows)
+        return (
+            f"{_i18n.t('loops_confirm_header')}\n\n"
+            f"**{summary}**? Everything can be restored with **undo**.\n\n"
+            "Tap **Approve** below to confirm, or **Cancel** to keep them."
+        )
+
     if sub == "dismiss":
         if len(tokens) < 2:
             return _i18n.t("loops_dismiss_hint")
@@ -384,6 +411,27 @@ async def cmd_loops(args: str = "", *, chat_id: str = "") -> str:
         _state.store_dynamic_button_rows("loop_dismiss", chat_id, approval_rows)
         title_part = f" (**{_text_utils.sanitize_md_inline(loop_title)}**)" if loop_title else ""
         return _i18n.t("loops_confirm_body", lid=lid, title_part=title_part)
+
+    if sub == "done" and len(tokens) >= 2 and tokens[1].lower() in {"all", "stale"}:
+        is_stale = tokens[1].lower() == "stale"
+        days = 30 if is_stale else 0
+        summary = "Mark all open follow-ups older than 30 days as done" if is_stale else "Mark all open follow-ups as done"
+        entry = _remove_approval().queue_pending_removal(
+            PROFILE_DIR,
+            kind="done_loops_bulk",
+            summary=f"{summary} (reversible via /undo)",
+            button_label="Mark Follow-ups",
+            args={"scope": "stale" if is_stale else "all", "older_than_days": days},
+            chat_id=chat_id,
+            attached=True,
+        )
+        approval_rows = _remove_approval().build_approval_button_rows([entry], profile_dir=PROFILE_DIR)
+        _state.store_dynamic_button_rows("loop_dismiss", chat_id, approval_rows)
+        return (
+            f"{_i18n.t('loops_confirm_header')}\n\n"
+            f"**{summary}**? Everything can be reopened with **undo**.\n\n"
+            "Tap **Approve** below to confirm, or **Cancel** to keep them open."
+        )
 
     if sub in {"done", "reopen"} and len(tokens) >= 2:
         loop_id = tokens[1].lstrip("#")

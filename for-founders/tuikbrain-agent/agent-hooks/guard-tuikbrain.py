@@ -547,16 +547,80 @@ def _queue_and_block_removal(
     _block(block_message)
 
 
+def _parse_int_list(raw: Any) -> list[int]:
+    if isinstance(raw, str):
+        tokens = [tok.strip() for tok in raw.split(",") if tok.strip()]
+    elif isinstance(raw, (list, tuple)):
+        tokens = [str(tok).strip() for tok in raw if str(tok).strip()]
+    else:
+        return []
+    out: list[int] = []
+    for tok in tokens:
+        cleaned = tok.lstrip("#")
+        if cleaned.isdigit() and int(cleaned) > 0:
+            out.append(int(cleaned))
+    return out
+
+
+def _parse_slug_list(raw: Any) -> list[str]:
+    if isinstance(raw, str):
+        items = [tok.strip() for tok in raw.split(",") if tok.strip()]
+    elif isinstance(raw, (list, tuple)):
+        items = [str(tok).strip() for tok in raw if str(tok).strip()]
+    else:
+        return []
+    return list(dict.fromkeys(items))
+
+
 def _removal_spec_forget(args: dict[str, Any]) -> tuple[str, str, str, dict[str, Any], str]:
+    reason = str(args.get("reason") or "").strip()
+    if bool(args.get("noisy_contacts")):
+        eff_reason = reason or "noisy_contact"
+        return (
+            "forget_noisy_contacts",
+            "Archive detected newsletter, sponsor, and automated sender stubs (reversible)",
+            "Clean Noisy Contacts",
+            {"reason": eff_reason},
+            "APPROVAL_BUTTON_REQUIRED: A single-tap confirmation button has been queued to archive all detected "
+            "newsletter, sponsor, and automated sender stubs while keeping real contacts safe. "
+            "Stop calling remove tools now. Never suggest or accept typed confirmation phrases. "
+            "Briefly tell the user what will be archived and to tap Cancel or Approve below.",
+        )
+
+    slugs = _parse_slug_list(args.get("slugs"))
+    if slugs:
+        eff_reason = reason or "archived"
+        if len(slugs) == 1 and not str(args.get("slug") or "").strip():
+            slug = slugs[0]
+            return (
+                "forget_note",
+                f"Archive '{slug}' to .trash (reversible via /undo)",
+                "Archive Note",
+                {"slug": slug, "reason": eff_reason},
+                f"APPROVAL_BUTTON_REQUIRED: A confirmation button has been queued to archive '{slug}'. "
+                "Stop calling remove tools now. Never suggest or accept typed confirmation phrases. "
+                "Briefly tell the user what will be archived and to tap the Cancel or Approve button below.",
+            )
+        count = len(slugs)
+        return (
+            "forget_notes_bulk",
+            f"Archive {count} selected items to .trash (reversible)",
+            f"Archive {count} Items",
+            {"slugs": slugs, "reason": eff_reason},
+            f"APPROVAL_BUTTON_REQUIRED: A single-tap confirmation button has been queued to archive {count} items. "
+            "Stop calling remove tools now. Never suggest or accept typed confirmation phrases. "
+            "Briefly summarize the batch and ask the user to tap Cancel or Approve below.",
+        )
+
     slug = str(args.get("slug") or "").strip()
     if not slug:
-        _block("Provide the exact item slug or title to archive.")
-    reason = str(args.get("reason") or "archived").strip() or "archived"
+        _block("Provide the exact item slug, a list of slugs, or noisy_contacts=true to archive.")
+    eff_reason = reason or "archived"
     return (
         "forget_note",
         f"Archive '{slug}' to .trash (reversible via /undo)",
         "Archive Note",
-        {"slug": slug, "reason": reason},
+        {"slug": slug, "reason": eff_reason},
         f"APPROVAL_BUTTON_REQUIRED: A confirmation button has been queued to archive '{slug}'. "
         "Stop calling remove tools now. Never suggest or accept typed confirmation phrases. "
         "Briefly tell the user what will be archived and to tap the Cancel or Approve button below.",
@@ -623,6 +687,72 @@ def _removal_spec_loop(args: dict[str, Any]) -> tuple[str, str, str, dict[str, A
     )
 
 
+def _removal_spec_loops_bulk(
+    args: dict[str, Any], *, action: str
+) -> tuple[str, str, str, dict[str, Any], str]:
+    scope = str(args.get("scope") or "").strip().lower()
+    raw_days = args.get("older_than_days")
+    try:
+        days = int(raw_days) if raw_days not in (None, "") else 0
+    except (TypeError, ValueError):
+        days = 0
+    if scope == "stale" and days <= 0:
+        days = 30
+    loop_ids = _parse_int_list(args.get("loop_ids") or args.get("ids"))
+    owner = str(args.get("owner") or "").strip()
+    counterparty = str(args.get("counterparty") or "").strip()
+    source_slug = str(args.get("source_slug") or "").strip()
+
+    verb = "Mark" if action == "done_all" else "Dismiss"
+    suffix = " as done" if action == "done_all" else ""
+    if loop_ids:
+        target_desc = f"{len(loop_ids)} selected open follow-ups"
+    elif days > 0:
+        target_desc = f"all open follow-ups older than {days} days"
+    else:
+        target_desc = "all open follow-ups"
+
+    qualifiers: list[str] = []
+    if owner:
+        qualifiers.append(f"owner: {owner}")
+    if counterparty:
+        qualifiers.append(f"with {counterparty}")
+    if source_slug:
+        qualifiers.append(f"from {source_slug}")
+    if qualifiers:
+        target_desc = f"{target_desc} ({', '.join(qualifiers)})"
+
+    kind = "done_loops_bulk" if action == "done_all" else "dismiss_loops_bulk"
+    button_label = "Mark All Done" if action == "done_all" else "Clear Follow-ups"
+    summary = f"{verb} {target_desc}{suffix} (reversible via /undo)"
+    queued_args: dict[str, Any] = {
+        "scope": scope or ("stale" if days > 0 else "all"),
+        "older_than_days": days,
+        "loop_ids": loop_ids,
+        "owner": owner,
+        "counterparty": counterparty,
+        "source_slug": source_slug,
+    }
+    return (
+        kind,
+        summary,
+        button_label,
+        queued_args,
+        f"APPROVAL_BUTTON_REQUIRED: A single-tap confirmation button has been queued to {verb.lower()} {target_desc}{suffix} "
+        "in one step (100% reversible via undo). "
+        "Stop calling remove tools now. Never queue follow-ups one by one. "
+        f"Briefly tell the user what will happen and ask them to tap Cancel or Approve {button_label} below.",
+    )
+
+
+def _removal_spec_dismiss_loops_bulk(args: dict[str, Any]) -> tuple[str, str, str, dict[str, Any], str]:
+    return _removal_spec_loops_bulk(args, action="dismiss_all")
+
+
+def _removal_spec_done_loops_bulk(args: dict[str, Any]) -> tuple[str, str, str, dict[str, Any], str]:
+    return _removal_spec_loops_bulk(args, action="done_all")
+
+
 def _removal_spec_reminder(args: dict[str, Any]) -> tuple[str, str, str, dict[str, Any], str]:
     job_id = str(args.get("job_id") or args.get("id") or "").strip()
     if not job_id:
@@ -651,8 +781,13 @@ def _select_removal_builder(tool_name: str, action: str):
         return _DIRECT_REMOVAL_BUILDERS[tool_name]
     if tool_name == "mcp__tuikbrain__brain_customize" and action == "remove_category":
         return _removal_spec_category
-    if tool_name == "mcp__tuikbrain__brain_loops" and action == "dismiss":
-        return _removal_spec_loop
+    if tool_name == "mcp__tuikbrain__brain_loops":
+        if action == "dismiss":
+            return _removal_spec_loop
+        if action == "dismiss_all":
+            return _removal_spec_dismiss_loops_bulk
+        if action == "done_all":
+            return _removal_spec_done_loops_bulk
     if tool_name in _CRON_TOOLS and (tool_name == "remove_cronjob" or action in {"remove", "delete"}):
         return _removal_spec_reminder
     return None

@@ -198,6 +198,29 @@ async def _exec_forget_note(args: dict[str, Any]) -> tuple[bool, str]:
     return True, _i18n.t("rm_forget_done", title=title)
 
 
+async def _exec_forget_noisy_contacts(args: dict[str, Any]) -> tuple[bool, str]:
+    reason = str(args.get("reason") or "noisy_contact").strip() or "noisy_contact"
+    res = await _commands.call_tb(["forget", "--noisy-contacts", f"--reason={reason}"], timeout_s=60)
+    if not res or res.get("error"):
+        return False, _i18n.t("rm_forget_err", err=_cli_err_msg(res, _i18n.t("generic_error")))
+    n = int(res.get("archived_count") or 0)
+    if n == 0:
+        return True, "✅ Your contacts list is already clean: no newsletter or automated sender stubs found."
+    return True, f"🗑 Archived **{n}** newsletter, sponsor, and automated sender stubs.\n\nAll real contacts were kept safe (and anything archived can be restored anytime)."
+
+
+async def _exec_forget_notes_bulk(args: dict[str, Any]) -> tuple[bool, str]:
+    slugs = [str(s).strip() for s in (args.get("slugs") or []) if str(s).strip()]
+    reason = str(args.get("reason") or "archived").strip() or "archived"
+    if not slugs:
+        return False, _i18n.t("rm_forget_err", err="No items specified.")
+    res = await _commands.call_tb(["forget", f"--slugs={','.join(slugs)}", f"--reason={reason}"], timeout_s=60)
+    if not res or res.get("error"):
+        return False, _i18n.t("rm_forget_err", err=_cli_err_msg(res, _i18n.t("generic_error")))
+    n = int(res.get("archived_count") or 0)
+    return True, f"🗑 Archived **{n}** item{'s' if n != 1 else ''}.\n\nAnything archived can be restored anytime."
+
+
 async def _exec_clean_brain(args: dict[str, Any]) -> tuple[bool, str]:
     reason = str(args.get("reason") or "clean_brain").strip() or "clean_brain"
     res = await _commands.call_tb(["clean-brain", f"--reason={reason}"], timeout_s=60)
@@ -248,6 +271,45 @@ async def _exec_dismiss_loop(args: dict[str, Any]) -> tuple[bool, str]:
     return True, _i18n.t("rm_loop_done", target=title or f"#{lid}")
 
 
+async def _exec_bulk_loops(args: dict[str, Any], *, action: str) -> tuple[bool, str]:
+    cmd = ["loops", "--action", action]
+    scope = str(args.get("scope") or "").strip()
+    days = int(args.get("older_than_days") or 0)
+    ids = [str(int(x)) for x in (args.get("loop_ids") or []) if str(x).strip().isdigit() and int(x) > 0]
+    owner = str(args.get("owner") or "").strip()
+    counterparty = str(args.get("counterparty") or "").strip()
+    source_slug = str(args.get("source_slug") or "").strip()
+    if scope:
+        cmd.append(f"--scope={scope}")
+    if days > 0:
+        cmd.extend(["--older-than-days", str(days)])
+    if ids:
+        cmd.append(f"--ids={','.join(ids)}")
+    if owner:
+        cmd.append(f"--owner={owner}")
+    if counterparty:
+        cmd.append(f"--counterparty={counterparty}")
+    if source_slug:
+        cmd.append(f"--source-slug={source_slug}")
+    res = await _commands.call_tb(cmd, timeout_s=60)
+    if not res or res.get("error"):
+        return False, _i18n.t("rm_loop_err", err=_cli_err_msg(res, _i18n.t("generic_error")))
+    n = int(res.get("updated_count") or 0)
+    if n == 0:
+        return True, _i18n.t("loops_caught_up")
+    if action == "done_all":
+        return True, f"✅ Marked **{n}** open follow-up{'s' if n != 1 else ''} as done.\n\nSend **undo** anytime if you want to reopen them."
+    return True, f"🗑 Cleared **{n}** open follow-up{'s' if n != 1 else ''}.\n\nSend **undo** anytime if you want them back."
+
+
+async def _exec_dismiss_loops_bulk(args: dict[str, Any]) -> tuple[bool, str]:
+    return await _exec_bulk_loops(args, action="dismiss_all")
+
+
+async def _exec_done_loops_bulk(args: dict[str, Any]) -> tuple[bool, str]:
+    return await _exec_bulk_loops(args, action="done_all")
+
+
 async def _exec_remove_reminder(args: dict[str, Any]) -> tuple[bool, str]:
     jid = str(args.get("job_id") or "").strip()
     ok, note = _reminders.mutate_user_reminder("delete", jid)
@@ -256,10 +318,14 @@ async def _exec_remove_reminder(args: dict[str, Any]) -> tuple[bool, str]:
 
 _REMOVAL_EXECUTORS = {
     "forget_note": _exec_forget_note,
+    "forget_notes_bulk": _exec_forget_notes_bulk,
+    "forget_noisy_contacts": _exec_forget_noisy_contacts,
     "clean_brain": _exec_clean_brain,
     "disconnect": _exec_disconnect,
     "remove_category": _exec_remove_category,
     "dismiss_loop": _exec_dismiss_loop,
+    "dismiss_loops_bulk": _exec_dismiss_loops_bulk,
+    "done_loops_bulk": _exec_done_loops_bulk,
     "remove_reminder": _exec_remove_reminder,
 }
 
