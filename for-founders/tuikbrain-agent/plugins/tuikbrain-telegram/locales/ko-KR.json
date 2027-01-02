@@ -103,7 +103,7 @@
   "heartbeat_default_stem": "🧠 브레인을 확인하는 중",
   "heartbeat_long": "{stem} ({elapsed} 경과, 계속 작업 중)…",
   "heartbeat_short": "{stem} (작업 중이에요, 잠시만요)…",
-  "help_text": "🧠 **Tuik Brain 단축 명령어**\n\n언제든 편하게 일상 언어로 말씀해 주세요. 빠른 명령어가 편하다면 아래 명령을 쓸 수 있어요:\n• /new: 새 대화 시작하기\n• /summary: 동기화된 메모, 회의, 후속 항목 일일 요약\n• /search: 메모, 회의, 연락처, 이미지 검색\n• /loops: 미완료 후속 항목과 약속 보기\n• /reminders: 개인 예약 리마인더 보기, 일시정지, 삭제(최대 5개)\n• /revert: 마지막 저장, 수정, 보관, 후속 항목 업데이트 되돌리기(별칭: /undo)\n• /sync: 연결된 앱과 메모 지금 바로 동기화\n• /customize: 브레인 카테고리 보기 또는 맞춤 설정\n• /connect: Granola, Notion, Fireflies, Google, Outlook, Slack 등 연결\n• /labels: 연결된 앱 및 계정의 라벨 보기 또는 이름 변경\n• /credits: 일간, 주간, 월간 사용량 및 OpenRouter 결제 보기(별칭: /billing)\n• /keys: 제공업체 API 키 보기, 추가, 업데이트",
+  "help_text": "🧠 **Tuik Brain 단축 명령어**\n\n언제든 편하게 일상 언어로 말씀해 주세요. 빠른 명령어가 편하다면 아래 명령을 쓸 수 있어요:\n• /new: 새 대화 시작하기\n• /summary: 동기화된 메모, 회의, 후속 항목 일일 요약\n• /search: 메모, 회의, 연락처, 이미지 검색\n• /loops: 미완료 후속 항목과 약속 보기\n• /reminders: 개인 예약 리마인더 보기, 일시정지, 삭제(최대 10개)\n• /revert: 마지막 저장, 수정, 보관, 후속 항목 업데이트 되돌리기(별칭: /undo)\n• /sync: 연결된 앱과 메모 지금 바로 동기화\n• /customize: 브레인 카테고리 보기 또는 맞춤 설정\n• /connect: Granola, Notion, Fireflies, Google, Outlook, Slack 등 연결\n• /labels: 연결된 앱 및 계정의 라벨 보기 또는 이름 변경\n• /credits: 일간, 주간, 월간 사용량 및 OpenRouter 결제 보기(별칭: /billing)\n• /keys: 제공업체 API 키 보기, 추가, 업데이트",
   "key_issue_openrouter": "🔑 **OpenRouter 키 문제**\n\nOpenRouter 키가 잘못되었거나 만료 또는 해지된 것 같아요. 키 설정을 확인(또는 /keys 명령으로 업데이트)한 뒤 다시 시도해 주세요:\n• [OpenRouter 키]({or_keys})",
   "label_cancelled": "👍 취소되었어요. 계정 라벨은 그대로 유지돼요.",
   "label_empty_err": "⚠️ 비어 있지 않은 라벨을 입력해 주세요.",

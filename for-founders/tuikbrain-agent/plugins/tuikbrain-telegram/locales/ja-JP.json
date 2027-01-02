@@ -103,7 +103,7 @@
   "heartbeat_default_stem": "🧠 Brainを確認しています",
   "heartbeat_long": "{stem}（{elapsed}経過、処理継続中）…",
   "heartbeat_short": "{stem}（処理中です、少々お待ちください）…",
-  "help_text": "🧠 **Tuik Brainショートカット**\n\nいつでも普段の言葉で話しかけていただけます。よく使うクイックコマンドはこちらです：\n• /new：新しい会話を始める\n• /summary：同期済みノート、会議、フォローアップの日次まとめ\n• /search：ノート、会議、連絡先、画像を検索\n• /loops：未完了のフォローアップと約束を確認\n• /reminders：個人リマインダーの確認、一時停止、削除（最大5件）\n• /revert：直前の保存、編集、アーカイブ、タスク更新を元に戻す（別名：/undo）\n• /sync：連携アプリとノートを今すぐ同期\n• /customize：Brainカテゴリーの確認・カスタマイズ\n• /connect：Granola、Notion、Fireflies、Google、Outlook、Slackなどを連携\n• /labels：連携アプリやアカウントのラベルを確認・変更\n• /credits：日次・週次・月次の利用額とOpenRouterの請求を確認（別名：/billing）\n• /keys：プロバイダーのAPIキーを確認、追加、更新",
+  "help_text": "🧠 **Tuik Brainショートカット**\n\nいつでも普段の言葉で話しかけていただけます。よく使うクイックコマンドはこちらです：\n• /new：新しい会話を始める\n• /summary：同期済みノート、会議、フォローアップの日次まとめ\n• /search：ノート、会議、連絡先、画像を検索\n• /loops：未完了のフォローアップと約束を確認\n• /reminders：個人リマインダーの確認、一時停止、削除（最大10件）\n• /revert：直前の保存、編集、アーカイブ、タスク更新を元に戻す（別名：/undo）\n• /sync：連携アプリとノートを今すぐ同期\n• /customize：Brainカテゴリーの確認・カスタマイズ\n• /connect：Granola、Notion、Fireflies、Google、Outlook、Slackなどを連携\n• /labels：連携アプリやアカウントのラベルを確認・変更\n• /credits：日次・週次・月次の利用額とOpenRouterの請求を確認（別名：/billing）\n• /keys：プロバイダーのAPIキーを確認、追加、更新",
   "key_issue_openrouter": "🔑 **OpenRouterキーの問題**\n\nOpenRouterのキーが無効、期限切れ、または失効しているようです。キー設定を確認（または /keys で更新）してからもう一度お試しください：\n• [OpenRouterキー]({or_keys})",
   "label_cancelled": "👍 キャンセルしました。アカウントのラベルは変更されていません。",
   "label_empty_err": "⚠️ 空でないラベルを入力してください。",

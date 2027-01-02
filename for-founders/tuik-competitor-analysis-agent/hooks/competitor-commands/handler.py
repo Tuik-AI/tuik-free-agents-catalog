@@ -20,7 +20,7 @@ COMMAND_MENU: tuple[tuple[str, str], ...] = (
     ("reviews", "Pull customer praise, complaints, and switching reasons"),
     ("marketing", "Inspect LinkedIn and X posts, paid ads, and growth channels"),
     ("swot", "Generate a SWOT battlecard and 2x2 positioning chart"),
-    ("reminders", "Manage your scheduled competitor watch briefings (up to 5)"),
+    ("reminders", "Manage your scheduled competitor watch briefings (up to 10)"),
     ("credits", "View daily, weekly, or monthly spend and OpenRouter billing (alias: /billing)"),
     ("keys", "View, add, or update your provider API keys"),
 )

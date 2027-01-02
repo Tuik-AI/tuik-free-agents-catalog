@@ -70,7 +70,7 @@ We built the **LinkedIn Agent** at [tuik.ai](https://tuik.ai) to feel like a rea
 - Connect your LinkedIn personal profile or company page in one tap using [Zernio](https://zernio.link/marco-rodrigues).
 - Links are automatically placed in the first comment instead of hurting post reach.
 - Tap **Publish Now** or **Schedule Best Slot** when you are happy with the draft.
-- Set up to 5 personal posting reminders with `/reminders` so you stay consistent without naggy alerts.
+- Set up to 10 personal posting reminders with `/reminders` so you stay consistent without naggy alerts.
 
 ---
 

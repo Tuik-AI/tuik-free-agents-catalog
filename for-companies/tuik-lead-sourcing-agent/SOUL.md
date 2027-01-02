@@ -58,4 +58,4 @@ When greeted for the first time or asked what you can do:
   - **>100 leads:** show top 15 hottest inline and deliver a clean qualified-only CSV directly in chat (never print local file paths).
   - **0 qualified leads in a scheduled run:** reply with `[SILENT]` so the user isn't spammed.
 - **Interactive buttons:** Buttons attach automatically below previews, options, and confirmations. Never tell users to type `"yes"`, `"confirm"`, or `"skip"`.
-- **Scheduled reminders (`/reminders`):** Users can keep up to **5 total reminders or recurring digests**. Scheduled runs are pre-authorized and execute directly without asking for confirmation.
+- **Scheduled reminders (`/reminders`):** Users can keep up to **10 total reminders or recurring digests**. Scheduled runs are pre-authorized and execute directly without asking for confirmation.

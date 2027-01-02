@@ -38,7 +38,7 @@ CRON_JOBS_FILE = PROFILE_DIR / "cron" / "jobs.json"
 WRITE_GATE_FILE = PROFILE_DIR / "workspace" / "write_gate.json"
 STATE_DB_FILE = PROFILE_DIR / "state.db"
 
-MAX_USER_CRONS = 5
+MAX_USER_CRONS = 10
 MAX_TOOL_CALL_DEPTH = 3
 DUPLICATE_WINDOW_SEC = 10 * 60
 DEFAULT_SCOPE = "default"

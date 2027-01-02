@@ -114,7 +114,7 @@ FORBIDDEN_CRON_KEYS = frozenset({
     "attach_to_session",
     "no_agent",
 })
-MAX_USER_CRONS = 5
+MAX_USER_CRONS = 10
 
 _FORBIDDEN_MEDIA_PATH_RE = re.compile(
     r"(?i)(?:/etc/passwd|/etc/shadow|\.env\b|config\.yaml\b|SOUL\.md\b|auth\.json\b|state\.db\b|mcp-tokens\b|pm-agent-guard\b|guard-pm\.py\b|/(?:root|home/[^/\s]+)/\.ssh|/proc/self)"

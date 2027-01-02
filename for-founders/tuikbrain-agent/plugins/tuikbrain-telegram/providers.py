@@ -36,7 +36,7 @@ PROFILE_DIR = Path(__file__).resolve().parents[2]
 _DEFAULT_PROFILE = PROFILE_DIR.name if PROFILE_DIR.parent.name == "profiles" else "tuikbrain-agent"
 TUIKBRAIN_PROFILE = os.environ.get("TUIKBRAIN_PROFILE", "").strip() or _DEFAULT_PROFILE
 
-MAX_USER_CRONS = 5
+MAX_USER_CRONS = 10
 PENDING_OAUTH_TTL_S = 900.0
 SLOW_TURN_DELAY_S = 5.0
 

@@ -17,7 +17,7 @@ from urllib.parse import urlparse
 
 PROFILE_DIR = Path(__file__).resolve().parents[1]
 CRON_JOBS_FILE = PROFILE_DIR / "cron" / "jobs.json"
-MAX_USER_CRONS = 5
+MAX_USER_CRONS = 10
 
 ALLOWED_TOOLS = {
     "tuik_export_file",

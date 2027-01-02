@@ -78,7 +78,7 @@
   "heartbeat_long": "{stem}（已經過 {elapsed}，背景持續處理中，請稍候幾分鐘）…",
   "heartbeat_short": "{stem}（背景處理中，請稍候片刻）…",
   "help_marker": "競品分析助手使用指南",
-  "help_text": "🧭 **競品分析助手使用指南**\n\n**0. 隨時重新開始（`/new`）**\n開啟全新乾淨的對話。你儲存的品牌、競品與排程簡報都會原封不動保留。\n\n**1. 新增最多 3 個自有品牌並選擇聚焦（`/brands` 或 `/brand`）**\n儲存最多 3 個你經營或想對照的品牌/公司（例如 *1. Acme*、*2. Northstar*、*3. 品牌 3*）。每次比較都會以**目前聚焦品牌**為基準量身分析。\n\n**2. 探索或新增競品（`/competitors`）**\n直接問 *\"幫我找目前品牌的競品\"* 或 *\"把 Lindy (lindy.ai) 加為競品\"*。\n\n**3. 執行各項深度分析：**\n• `/teardown`：解決的顧客痛點、價值主張、佐證資料、定價與網站工具\n• `/reviews`：G2、ProductHunt、Trustpilot、Google Maps 與 Reddit 上的好評（4-5★）與負評（1-3★）\n• `/marketing`：拆解他們在 LinkedIn 與 X 表現最佳的貼文、付費廣告、管道與顧客旅程\n• `/swot`：完整 SWOT 分析、差異化手冊與 2×2 定位象限圖\n• `/reminders`：排程最多 5 份定期競品追蹤簡報\n• `/credits`：查看每日、每週或每月用量與 OpenRouter 帳單\n• `/keys`：檢視、新增或更新供應商 API 金鑰",
+  "help_text": "🧭 **競品分析助手使用指南**\n\n**0. 隨時重新開始（`/new`）**\n開啟全新乾淨的對話。你儲存的品牌、競品與排程簡報都會原封不動保留。\n\n**1. 新增最多 3 個自有品牌並選擇聚焦（`/brands` 或 `/brand`）**\n儲存最多 3 個你經營或想對照的品牌/公司（例如 *1. Acme*、*2. Northstar*、*3. 品牌 3*）。每次比較都會以**目前聚焦品牌**為基準量身分析。\n\n**2. 探索或新增競品（`/competitors`）**\n直接問 *\"幫我找目前品牌的競品\"* 或 *\"把 Lindy (lindy.ai) 加為競品\"*。\n\n**3. 執行各項深度分析：**\n• `/teardown`：解決的顧客痛點、價值主張、佐證資料、定價與網站工具\n• `/reviews`：G2、ProductHunt、Trustpilot、Google Maps 與 Reddit 上的好評（4-5★）與負評（1-3★）\n• `/marketing`：拆解他們在 LinkedIn 與 X 表現最佳的貼文、付費廣告、管道與顧客旅程\n• `/swot`：完整 SWOT 分析、差異化手冊與 2×2 定位象限圖\n• `/reminders`：排程最多 10 份定期競品追蹤簡報\n• `/credits`：查看每日、每週或每月用量與 OpenRouter 帳單\n• `/keys`：檢視、新增或更新供應商 API 金鑰",
   "inline_the_button_below": "下方按鈕",
   "none_yet": "尚無",
   "open_slots_hint": "\n💡 你還有 **{open_count} 個可用品牌名額**。回覆品牌名稱與網站（例如 *\"新增我的品牌 Acme，網址 acme.com\"*）即可儲存。",

@@ -142,7 +142,7 @@ FORBIDDEN_CRON_KEYS = frozenset({
     "enabled_toolsets", "model", "provider", "base_url", "context_from",
     "attach_to_session", "no_agent",
 })
-MAX_USER_CRONS = 5
+MAX_USER_CRONS = 10
 
 _FORBIDDEN_MEDIA_PATH_RE = re.compile(
     r"(?i)(?:\.env|config\.yaml|auth\.json|state\.db|sourcing\.db|lead-sourcing-guard|guard-sourcing\.py)"

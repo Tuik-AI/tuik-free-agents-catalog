@@ -18,7 +18,7 @@ HELP_MESSAGE = (
     "• /ideas: Brainstorm 3 fresh post hooks in your voice\n"
     "• /drafts: View saved drafts & scheduled LinkedIn posts\n"
     "• /connect: Link your LinkedIn account for 1-tap publishing\n"
-    "• /reminders: Manage your posting reminders (up to 5 active)\n"
+    "• /reminders: Manage your posting reminders (up to 10 active)\n"
     "• /credits: View daily, weekly, or monthly spend & credits\n"
     "• /keys: View, add, or update your provider API keys\n\n"
     "Or just chat naturally: paste a rough thought, drop a LinkedIn URL, or ask for a post."

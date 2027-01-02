@@ -11,7 +11,7 @@ COMMAND_MENU: tuple[tuple[str, str], ...] = (
     ("summary", "Daily summary of synced notes, meetings & follow-ups"),
     ("search", "Search notes, meetings, contacts & images"),
     ("loops", "View your open follow-ups and commitments"),
-    ("reminders", "View, pause, or remove your personal scheduled reminders (up to 5)"),
+    ("reminders", "View, pause, or remove your personal scheduled reminders (up to 10)"),
     ("revert", "Undo your last save, edit, archive, or follow-up update (alias: /undo)"),
     ("sync", "Sync your connected apps and notes right now"),
     ("customize", "View or customize your brain categories"),

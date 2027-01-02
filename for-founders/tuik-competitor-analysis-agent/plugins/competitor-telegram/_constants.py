@@ -21,7 +21,7 @@ for _shared_name in ("comp_http_utils", "comp_button_selector"):
     if _shared_name in sys.modules:
         with contextlib.suppress(Exception):
             importlib.reload(sys.modules[_shared_name])
-MAX_USER_CRONS = 5
+MAX_USER_CRONS = 10
 MAX_INLINE_BUTTONS = 4
 SLOW_TURN_DELAY_S = 5.0
 
@@ -49,7 +49,7 @@ HELP_TEXT = (
     "• `/reviews`: Good (4-5★) vs. Bad (1-3★) reviews across G2, ProductHunt, Trustpilot, Google Maps & Reddit\n"
     "• `/marketing`: Reverse-engineer their best LinkedIn & X posts, paid ads, marketing channels & brand journey\n"
     "• `/swot`: Full SWOT analysis, differentiation playbook & 2×2 Positioning Chart\n"
-    "• `/reminders`: Schedule up to 5 recurring competitor watch briefings\n"
+    "• `/reminders`: Schedule up to 10 recurring competitor watch briefings\n"
     "• `/credits`: View daily, weekly, or monthly spend & OpenRouter billing\n"
     "• `/keys`: View, add, or update your provider API keys"
 )

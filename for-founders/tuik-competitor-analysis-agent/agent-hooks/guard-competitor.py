@@ -24,7 +24,7 @@ from urllib.parse import urlparse
 PROFILE_DIR = Path(__file__).resolve().parents[1]
 CRON_JOBS_FILE = PROFILE_DIR / "cron" / "jobs.json"
 BRANDS_STATE_FILE = PROFILE_DIR / "workspace" / "brands_state.json"
-MAX_USER_CRONS = 5
+MAX_USER_CRONS = 10
 MAX_TOOL_CALL_DEPTH = 3
 
 ALLOWED_TOOLS = {

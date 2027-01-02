@@ -20,7 +20,7 @@ import threading
 import time
 from typing import Any
 
-MAX_USER_CRONS = 5
+MAX_USER_CRONS = 10
 SYSTEM_CRON_PREFIX = "linkedin-sys-"
 _MODE_ALIASES = {
     "": "draft",

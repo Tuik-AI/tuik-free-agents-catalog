@@ -13,7 +13,7 @@ _TOOLS_DIR = str(PROFILE_DIR / "plugins" / "parenting-tools")
 if _TOOLS_DIR not in sys.path:
     sys.path.insert(0, _TOOLS_DIR)
 
-MAX_USER_CRONS = 5
+MAX_USER_CRONS = 10
 SLOW_TURN_DELAY_S = 2.5
 
 RESET_BANNER_MARKER = "started a fresh conversation"

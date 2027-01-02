@@ -103,7 +103,7 @@
   "heartbeat_default_stem": "🧠 正在查询你的大脑",
   "heartbeat_long": "{stem}（已用时 {elapsed}，仍在处理中）…",
   "heartbeat_short": "{stem}（正在处理，请稍等）…",
-  "help_text": "🧠 **Tuik Brain 快捷命令**\n\n你随时都可以直接跟我自然聊天。如果喜欢快捷命令，可以使用以下指令：\n• /new：开启一段新对话\n• /summary：查看已同步笔记、会议和待跟进事项的每日摘要\n• /search：搜索笔记、会议、联系人和图片\n• /loops：查看你的待跟进事项与承诺\n• /reminders：查看、暂停或删除个人定时提醒（最多 5 个）\n• /revert：撤销上一次保存、编辑、归档或待跟进更新（别名：/undo）\n• /sync：立即同步已连接的应用和笔记\n• /customize：查看或自定义你的大脑分类\n• /connect：连接 Granola、Notion、Fireflies、Google、Outlook、Slack 等\n• /labels：查看或重命名已连接应用和账号的标签\n• /credits：查看每日、每周或每月开销及 OpenRouter 账单（别名：/billing）\n• /keys：查看、添加或更新服务商 API 密钥",
+  "help_text": "🧠 **Tuik Brain 快捷命令**\n\n你随时都可以直接跟我自然聊天。如果喜欢快捷命令，可以使用以下指令：\n• /new：开启一段新对话\n• /summary：查看已同步笔记、会议和待跟进事项的每日摘要\n• /search：搜索笔记、会议、联系人和图片\n• /loops：查看你的待跟进事项与承诺\n• /reminders：查看、暂停或删除个人定时提醒（最多 10 个）\n• /revert：撤销上一次保存、编辑、归档或待跟进更新（别名：/undo）\n• /sync：立即同步已连接的应用和笔记\n• /customize：查看或自定义你的大脑分类\n• /connect：连接 Granola、Notion、Fireflies、Google、Outlook、Slack 等\n• /labels：查看或重命名已连接应用和账号的标签\n• /credits：查看每日、每周或每月开销及 OpenRouter 账单（别名：/billing）\n• /keys：查看、添加或更新服务商 API 密钥",
   "key_issue_openrouter": "🔑 **OpenRouter 密钥异常**\n\n你的 OpenRouter 密钥似乎无效、已过期或已被撤销。请检查密钥设置（或使用 /keys 更新）后重试：\n• [OpenRouter 密钥]({or_keys})",
   "label_cancelled": "👍 已取消，账号标签保持不变。",
   "label_empty_err": "⚠️ 请输入非空标签。",

@@ -25,7 +25,7 @@ from urllib.parse import urlparse
 PROFILE_DIR = Path(__file__).resolve().parents[2]
 CRON_JOBS_FILE = PROFILE_DIR / "cron" / "jobs.json"
 MAX_INLINE_BUTTONS = 4
-MAX_USER_CRONS = 5
+MAX_USER_CRONS = 10
 
 
 def _load_sibling(name: str) -> Any:

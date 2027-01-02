@@ -20,7 +20,7 @@ FAMILY_LOGS_FILE = WORKSPACE_DIR / "family_logs.json"
 MAX_CHILDREN = 10
 MAX_NOTES = 40
 MAX_LOG_ENTRIES = 500
-MAX_USER_CRONS = 5
+MAX_USER_CRONS = 10
 
 VALID_PARENT_ROLES = frozenset({"mom", "dad", "parent", ""})
 VALID_LOG_CATEGORIES = frozenset({
