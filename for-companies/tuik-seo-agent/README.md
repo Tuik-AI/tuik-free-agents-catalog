@@ -5,13 +5,13 @@
 <h1 align="center">🔎 SEO Agent</h1>
 
 <p align="center">
-  <strong>Get more customers from Google and AI assistants like ChatGPT and Google AI, straight from Telegram.</strong><br/>
+  <strong>Get more customers from Google and AI assistants like ChatGPT and Google AI, straight from Telegram or Slack.</strong><br/>
   Plain-English 60-second website checkups, one copy-paste weekly mission with live verification, real buyer threads, free Google Search and Analytics data, and visual Growth Scorecards.
 </p>
 
 <p align="center">
   <a href="#-what-it-does">What It Does</a> •
-  <a href="#-handy-telegram-commands">Commands</a> •
+  <a href="#-handy-commands">Commands</a> •
   <a href="#-safety--ownership">Safety</a> •
   <a href="#-what-you-need">What You Need</a> •
   <a href="#-quick-setup">Quick Setup</a>
@@ -21,7 +21,7 @@
 
 Most search tools dump 400 cryptic warnings on a dashboard and leave you guessing what actually brings customers.
 
-We built the **SEO Agent** at [tuik.ai](https://tuik.ai) so founders, marketers, and growth teams can grow Google and AI search visibility in plain everyday English right inside Telegram. Every finding follows a simple 3-step format: **What we found**, **Why it costs you customers**, and **Exact 2-minute copy-paste fix**. Want full developer specs, raw page speed metrics, and structured code snippets? Toggle **Pro / Technical Mode** anytime with `/mode`.
+We built the **SEO Agent** at [tuik.ai](https://tuik.ai) so founders, marketers, and growth teams can grow Google and AI search visibility in plain everyday English right inside **Telegram or Slack**. Every finding follows a simple 3-step format: **What we found**, **Why it costs you customers**, and **Exact 2-minute copy-paste fix**. Want full developer specs, raw page speed metrics, and structured code snippets? Toggle **Pro / Technical Mode** anytime with `/mode`.
 
 ---
 
@@ -30,7 +30,7 @@ We built the **SEO Agent** at [tuik.ai](https://tuik.ai) so founders, marketers,
 | I want to... | Go here |
 |---|---|
 | See everything the agent can check and ship | [What It Does](#-what-it-does) |
-| Browse the one-tap Telegram commands | [Handy Telegram Commands](#-handy-telegram-commands) |
+| Browse the Telegram and Slack commands | [Handy Commands](#-handy-commands) |
 | Check privacy and safety guardrails | [Safety & Ownership](#-safety--ownership) |
 | See the accounts and server needed | [What You Need](#-what-you-need) |
 | Set it up in one command | [Quick Setup](#-quick-setup) |
@@ -46,7 +46,7 @@ We built the **SEO Agent** at [tuik.ai](https://tuik.ai) so founders, marketers,
 
 ### 🤖 See how ChatGPT, Google AI, Gemini, and Perplexity see your brand
 - Runs real buyer questions across major AI assistants to measure how often your brand is **recommended by name** versus **linked to your website** compared to top rivals.
-- Spots unlinked brand mentions, missing footnotes, and brand mix-ups, then hands you a crisp visual comparison card in Telegram.
+- Spots unlinked brand mentions, missing footnotes, and brand mix-ups, then hands you a crisp visual comparison card in Telegram or Slack.
 
 ### 💬 Live buyer questions on Reddit, X, Hacker News, and YouTube
 - Surfaces fresh conversations where real buyers are asking for solutions in your space today.
@@ -57,20 +57,21 @@ We built the **SEO Agent** at [tuik.ai](https://tuik.ai) so founders, marketers,
 - Once you publish your update, tap **Verify Live**. The agent re-checks your live page, confirms the fix is shipped, logs it in your Completed Work Vault, and updates your **0-100 Growth Score** and shipping streak.
 
 ### 🔗 Free 1-tap Google Search Console and Google Analytics data ($0)
-- Connect read-only Google search and traffic data in one tap right inside Telegram with `/connect_google`.
+- Connect read-only Google search and traffic data in one tap right inside Telegram or Slack with `/connect_google`.
 - Pulls real Google clicks, impressions, low-click pages, and visits coming from AI chat referrals at **$0 extra cost**.
 
-### 📊 Visual Telegram Scorecards and Multi-Site Tracking
+### 📊 Visual Scorecards, Slack App Home, and Multi-Site Tracking
 - Renders crisp dark-mode PNG reports right in chat: **Weekly Growth Scorecard (0-100)**, **How ChatGPT and Google AI See You**, and **Your Growth Over 12 Weeks**.
-- Track multiple websites cleanly in one private bot and switch active focus with `/sites`.
+- Includes a native **Slack App Home** dashboard, global and message shortcuts (check any URL, rival, or buyer thread from a Slack message), and team `/access` controls.
+- Track multiple websites cleanly and switch active focus with `/sites`.
 
 ---
 
-## 💬 Handy Telegram Commands
+## 💬 Handy Commands
 
-Chat naturally anytime, or pick a shortcut from the Telegram menu:
+Chat naturally anytime, or run any slash command in Telegram or Slack:
 
-- `/start`: Welcome card and quick actions
+- `/start`: Welcome card and quick actions (Telegram) or App Home dashboard (Slack)
 - `/checkup`: 60-second website checkup with top 3 copy-paste fixes (alias `/roast`)
 - `/mission`: View or pick this week's 1 high-impact task and verify it live
 - `/ai`: Check how ChatGPT, Google AI, Gemini, and Perplexity see your brand (alias `/aeo`)
@@ -82,6 +83,7 @@ Chat naturally anytime, or pick a shortcut from the Telegram menu:
 - `/mode`: Switch between **Plain English (Default)** and **Pro / Technical** details
 - `/reminders`: Turn on, pause, or remove optional Mon / Wed / Fri weekly check-ins
 - `/budget`: View transparent data usage or set an optional custom daily limit (no default cap)
+- `/access`: Choose which teammates can use the bot in Slack (`list`, `add <email>`, `remove <email>`, owner only)
 - `/credits` / `/keys`: Check OpenRouter usage or update provider keys in chat
 
 ---
@@ -89,7 +91,7 @@ Chat naturally anytime, or pick a shortcut from the Telegram menu:
 ## 🛡️ Safety & Ownership
 
 - **Your server, your keys, your data:** Runs on your own computer or Linux server with zero monthly fee from Tuik and zero telemetry.
-- **Private access only:** Only your Telegram account can message the bot.
+- **Private access only:** Only your Telegram account or approved Slack teammates (`/access`) can message the bot.
 - **Fail-closed tool boundaries:** Cannot run shell commands, read arbitrary files on your machine, or access private/internal network addresses.
 - **Draft-only community ethics:** Never auto-posts to Reddit, X, YouTube, or directories. You review and publish everything yourself.
 - **No hidden spending caps:** Tracks usage transparently with local SQLite caching and never enforces a surprise daily cap unless you explicitly ask to set one.
@@ -107,7 +109,7 @@ Works in any language. Pick from 29 built-in languages during setup (or type any
 ### Accounts (takes 2 minutes)
 1. **[OpenRouter](https://openrouter.ai/settings/keys):** One key that powers chat, rewrites, voice notes, and screenshot checks.
 2. **[treg.to](https://go.treg.to/marco):** Pay-as-you-go live page checks, Google search tracking, AI search visibility checks, buyer threads, and free ($0) 1-tap Google Search Console and GA4 OAuth.
-3. **A Telegram account:** The guided setup creates your private Telegram bot in 1 tap via `@tuikmanagerbot` (or lets you paste an existing Telegram bot token).
+3. **Telegram, Slack, or both:** The guided setup creates your private Telegram bot in 1 tap via `@tuikmanagerbot`, gives you a 1-click pre-filled Slack app manifest link (`slack-app-manifest.yaml`), or connects both.
 
 ### Server
 Runs locally on your Mac or Linux machine, or 24/7 on an affordable Ubuntu 24.04 cloud server:
@@ -124,7 +126,7 @@ Runs locally on your Mac or Linux machine, or 24/7 on an affordable Ubuntu 24.04
 curl -fsSL https://tuik.ai/install.sh | bash -s -- tuik-seo-agent
 ```
 
-The guided setup asks for your OpenRouter key, your treg.to token, and connects your private Telegram bot cleanly in its own isolated profile. Already installed? Run the same command again anytime to update safely in place while keeping your sites, keys, and history untouched.
+The guided setup asks for your OpenRouter key, your treg.to token, and lets you connect Telegram, Slack, or both cleanly in its own isolated profile. Already installed? Run the same command again anytime to update safely in place while keeping your sites, keys, and history untouched.
 
 ### Manual clone option
 
@@ -134,7 +136,7 @@ cd tuik-agents-catalog
 bash install.sh --agent tuik-seo-agent
 ```
 
-Once setup finishes, open your bot in Telegram, tap `/start`, and paste your website URL for your first 60-second checkup.
+Once setup finishes, open your bot in Telegram or Slack, run `/start` (or open the Slack App Home tab), and paste your website URL for your first 60-second checkup.
 
 ---
 

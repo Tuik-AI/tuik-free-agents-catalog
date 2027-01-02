@@ -21,7 +21,7 @@ from urllib.parse import urlparse
 
 PROFILE_DIR = Path(__file__).resolve().parents[1]
 CRON_JOBS_FILE = PROFILE_DIR / "cron" / "jobs.json"
-MAX_USER_CRONS = 6
+MAX_USER_CRONS = 10
 MAX_TOOL_CALL_DEPTH = 3
 
 SEO_TOOLS = frozenset({
@@ -518,11 +518,11 @@ def _check_cronjob(args: dict[str, Any], *, tool_name: str = "") -> str | None:
 
     if "deliver" in args and args.get("deliver") not in (None, ""):
         deliver = str(args.get("deliver") or "").strip().lower()
-        if deliver not in {"origin", "telegram"}:
+        if deliver not in {"origin", "telegram", "slack"}:
             return "Scheduled check-ins must deliver to 'origin' (this chat)."
     if "failure_deliver" in args and args.get("failure_deliver") not in (None, ""):
         fdel = str(args.get("failure_deliver") or "").strip().lower()
-        if fdel not in {"origin", "telegram", "local"}:
+        if fdel not in {"origin", "telegram", "slack", "local"}:
             return "Failure notices must deliver to 'origin' or 'local'."
     return None
 

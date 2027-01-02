@@ -41,6 +41,16 @@ from ._hooks import (
     register,
     wire_telegram_ux,
 )
+from ._slack import (
+    build_app_home_view,
+    card_to_slack_blocks,
+    handle_access_command,
+    is_authorized_slack_user,
+    is_owner_slack_user,
+    make_slack_action_handler,
+    markdown_to_slack_mrkdwn,
+    wire_slack_ux,
+)
 from ._text import is_safe_media_line, markdown_to_telegram_html, sanitize_outbound_text
 
 __all__ = [

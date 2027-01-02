@@ -1,4 +1,4 @@
 name: seo-telegram
-version: 1.0.0
-description: Plain-English Telegram UX for Tuik SEO (native group=-1 commands, multi-site switcher, Simple/Pro mode toggle, weekly mission verification, reminder controls, and outbound secret/slop scrubbing).
+version: 1.1.0
+description: Plain-English Telegram & Slack UX for Tuik SEO (native commands, Slack App Home, shortcuts, Block Kit cards, owner /access, multi-site switcher, Simple/Pro mode toggle, weekly mission verification, reminder controls, and outbound scrubbing).
 author: Tuik

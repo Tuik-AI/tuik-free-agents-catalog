@@ -40,3 +40,5 @@ skills/.usage.json
 skills/.usage.json.lock
 skills/.bundled_manifest
 skills/autonomous-ai-agents/
+
+!slack-app-manifest.yaml

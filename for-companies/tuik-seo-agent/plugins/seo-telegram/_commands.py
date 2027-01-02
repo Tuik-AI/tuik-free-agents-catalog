@@ -11,6 +11,7 @@ from typing import Any
 from . import _cards
 from . import _db
 from . import _runtime as runtime
+from . import _slack
 from ._callbacks import (
     extract_chat_id,
     extract_chat_type,
@@ -265,12 +266,39 @@ async def dispatch_pre_gateway_command(
     *,
     adapter: Any = None,
 ) -> dict[str, Any] | None:
-    """Fallback slash-command handler for pre_gateway_dispatch (CLI or non-PTB paths)."""
+    """Slash-command handler for pre_gateway_dispatch (Slack, CLI, or non-PTB paths)."""
     cmd = command_name(event)
     if not cmd:
         return None
     args = command_args(event)
     chat_id = str(getattr(source, "chat_id", "") or "")
+    user_id = str(getattr(source, "user_id", "") or "")
+    thread_ts = str(getattr(source, "thread_id", "") or "") or None
+    on_slack = _slack.is_slack_source(source)
+
+    if on_slack and _slack.is_blocked_admin_command(cmd):
+        return {"action": "skip", "reason": f"seo_blocked_admin_{cmd}"}
+
+    if cmd == "access" and on_slack:
+        if not _slack.is_owner_slack_user(user_id):
+            reply_txt = "Only the workspace owner can manage Slack access for Tuik SEO."
+        else:
+            reply_txt = _slack.handle_access_command(args)
+        cli = _slack.get_async_slack_client(adapter)
+        if cli is not None and chat_id:
+            kwargs: dict[str, Any] = {"channel": chat_id, "text": reply_txt}
+            if thread_ts:
+                kwargs["thread_ts"] = thread_ts
+            with contextlib.suppress(Exception):
+                await cli.chat_postMessage(**kwargs)
+                return {"action": "skip", "reason": "seo_cmd_access"}
+        send_fn = getattr(adapter, "send", None) if adapter is not None else None
+        if callable(send_fn):
+            with contextlib.suppress(Exception):
+                res = send_fn(chat_id, reply_txt, metadata={"notify": True})
+                if inspect.isawaitable(res):
+                    await res
+        return {"action": "skip", "reason": "seo_cmd_access"}
 
     if cmd in {"new", "reset"}:
         reset_fn = getattr(gateway, "_handle_reset_command", None)
@@ -280,6 +308,18 @@ async def dispatch_pre_gateway_command(
                 if inspect.isawaitable(res):
                     await res
         fresh_text = "✨ **Fresh chat ready.** Send your website URL or ask what you want to work on next."
+        if on_slack:
+            cli = _slack.get_async_slack_client(adapter)
+            if cli is not None and chat_id:
+                welcome_text, welcome_rows = _cards.build_welcome_card(chat_id)
+                if await _slack.post_slack_card(
+                    cli,
+                    channel_id=chat_id,
+                    text=f"{fresh_text}\n\n{welcome_text}",
+                    rows=welcome_rows,
+                    thread_ts=thread_ts,
+                ):
+                    return {"action": "skip", "reason": f"seo_cmd_{cmd}"}
         if adapter is not None:
             bot = getattr(adapter, "_bot", None) or getattr(adapter, "bot", None)
             if bot is not None and hasattr(bot, "send_message") and chat_id:
@@ -303,6 +343,17 @@ async def dispatch_pre_gateway_command(
     card = resolve_instant_card(cmd, args, chat_id)
     if card is not None and adapter is not None:
         text, rows = card
+        if on_slack:
+            cli = _slack.get_async_slack_client(adapter)
+            if cli is not None and chat_id:
+                if await _slack.post_slack_card(
+                    cli,
+                    channel_id=chat_id,
+                    text=text,
+                    rows=rows,
+                    thread_ts=thread_ts,
+                ):
+                    return {"action": "skip", "reason": f"seo_cmd_{cmd}"}
         bot = getattr(adapter, "_bot", None) or getattr(adapter, "bot", None)
         if bot is not None and hasattr(bot, "send_message") and chat_id:
             target: Any = int(chat_id) if chat_id.lstrip("-").isdigit() else chat_id

@@ -9,6 +9,7 @@ from typing import Any
 
 from . import _db
 from . import _runtime as runtime
+from . import _slack
 from ._callbacks import install_callback_handler
 from ._commands import dispatch_pre_gateway_command, event_text, install_command_handlers, reg_cmd_stub
 from ._constants import REGISTER_PLUGIN_COMMANDS, SEO_PROFILE
@@ -304,7 +305,10 @@ async def on_pre_gateway_dispatch(
 
     adapter = _resolve_adapter(gateway, source)
     if adapter is not None and is_owned_adapter(adapter):
-        wire_telegram_ux(getattr(adapter, "_app", None) or getattr(adapter, "app", None), adapter)
+        if _slack.is_slack_source(source):
+            _slack.wire_slack_ux(getattr(adapter, "_app", None) or getattr(adapter, "app", None), adapter)
+        else:
+            wire_telegram_ux(getattr(adapter, "_app", None) or getattr(adapter, "app", None), adapter)
 
     text = event_text(event)
     if text.startswith("/"):
@@ -323,7 +327,7 @@ def on_pre_llm_call(session_id: str = "", session_key: str = "", **_kwargs: Any)
         or runtime.ACTIVE_CHAT_BY_SESSION.get(skey)
         or runtime.LAST_ACTIVE_CHAT_ID
     )
-    if not chat_id and ":telegram:" in skey:
+    if not chat_id and (":telegram:" in skey or ":slack:" in skey):
         chat_id = skey.rsplit(":", 1)[-1].strip()
     line = _db.build_silent_context_line(chat_id)
     return {"context": line} if line else None
@@ -367,17 +371,35 @@ def register(ctx: Any) -> None:
         except TypeError:
             ctx.register_hook("transform_llm_output", on_transform_llm_output)
 
-    reg_tg = getattr(ctx, "register_telegram_handler", None)
-    if callable(reg_tg):
-        reg_tg(wire_telegram_ux)
+    reg_plat = getattr(ctx, "register_platform_handler", None)
+    if callable(reg_plat):
+        reg_plat("telegram", wire_telegram_ux)
+        reg_plat("slack", _slack.wire_slack_ux)
     else:
-        reg_plat = getattr(ctx, "register_platform_handler", None)
-        if callable(reg_plat):
-            reg_plat("telegram", wire_telegram_ux)
+        reg_tg = getattr(ctx, "register_telegram_handler", None)
+        if callable(reg_tg):
+            reg_tg(wire_telegram_ux)
+
+    reg_slack_act = getattr(ctx, "register_slack_action_handler", None)
+    if callable(reg_slack_act):
+        import re as _re
+
+        with contextlib.suppress(Exception):
+            reg_slack_act(
+                _re.compile(r"^seo_(?:act|home|url):"),
+                _slack.make_slack_action_handler(ctx),
+            )
 
     # Register ONLY non-builtin custom commands (NEVER start/help/new/reset/stop).
     reg_cmd = getattr(ctx, "register_command", None)
     if callable(reg_cmd):
+        with contextlib.suppress(Exception):
+            reg_cmd(
+                "access",
+                _slack.handle_access_command,
+                description="Choose who can use Tuik SEO in Slack (owner only)",
+                args_hint="list | add <email> | remove <email>",
+            )
         for cmd, desc in REGISTER_PLUGIN_COMMANDS:
             if cmd in {"start", "help", "new", "reset", "stop"}:
                 continue

@@ -15,7 +15,7 @@ _TOOLS_DIR = str(PROFILE_DIR / "plugins" / "seo-tools")
 if _TOOLS_DIR not in sys.path:
     sys.path.insert(0, _TOOLS_DIR)
 
-MAX_USER_CRONS = 6
+MAX_USER_CRONS = 10
 MAX_INLINE_BUTTONS = 4
 
 # 10 friendly plain-English commands for Telegram's command menu (priority_mode: replace).

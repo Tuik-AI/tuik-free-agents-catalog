@@ -99,11 +99,11 @@ agent:
   reasoning_effort: medium
   environment_probe: false
   environment_hint: >-
-    Plain-English Website Growth & AI Search Partner on Telegram. Helps site
-    owners and teams get more customers from Google and AI assistants (ChatGPT,
-    Google AI, Gemini, Perplexity) with 60-second checkups, copy-paste weekly
-    missions, live verification, buyer thread drafts, free Google Search Console
-    and GA4 insights, and visual scorecards.
+    Plain-English Website Growth & AI Search Partner on Telegram and Slack.
+    Helps site owners and teams get more customers from Google and AI assistants
+    (ChatGPT, Google AI, Gemini, Perplexity) with 60-second checkups, copy-paste
+    weekly missions, live verification, buyer thread drafts, free Google Search
+    Console and GA4 insights, and visual scorecards.
   disabled_toolsets:
   - browser
   - code_execution
@@ -173,6 +173,22 @@ platform_toolsets:
   - stt
   - web
   - tuik_ops
+  slack:
+  - seo_tools
+  - cronjob
+  - memory
+  - skills
+  - vision
+  - stt
+  - web
+  - tuik_ops
+slack:
+  require_mention: true
+  thread_require_mention: true
+  single_participant_free_response: true
+  free_response_channels:
+  allowed_channels:
+group_sessions_per_user: true
 display:
   personality: concise
   suppress_warning_notifications: true
@@ -191,11 +207,15 @@ display:
   busy_steer_ack_enabled: false
   runtime_footer:
     enabled: false
+  platforms:
+    slack:
+      live_status: verb
 approvals:
   destructive_slash_confirm: false
 gateway:
   strict: true
   trust_recent_files: false
+  thread_sessions_per_user: true
   media_delivery_allow_dirs:
   - __HERMES_PROFILE_DIR__/image_cache
   - __HERMES_PROFILE_DIR__/cache/images
@@ -265,7 +285,93 @@ platforms:
         - connect_google
         - sites
         - mode
+  slack:
+    gateway_restart_notification: false
+    home_channel:
+      platform: slack
+      chat_id:
+      name: tuik-seo-agent
+    extra:
+      allow_admin_from:
+      - REPLACE_WITH_SLACK_ADMIN_USER_ID
+      group_allow_admin_from:
+      - REPLACE_WITH_SLACK_ADMIN_USER_ID
+      user_allowed_commands:
+      - new
+      - reset
+      - stop
+      - help
+      - checkup
+      - roast
+      - mission
+      - ai
+      - aeo
+      - threads
+      - competitor
+      - rival
+      - scorecard
+      - score
+      - connect_google
+      - sites
+      - mode
+      - reminders
+      - budget
+      - credits
+      - billing
+      - keys
+      group_user_allowed_commands:
+      - new
+      - reset
+      - stop
+      - help
+      - checkup
+      - roast
+      - mission
+      - ai
+      - aeo
+      - threads
+      - competitor
+      - rival
+      - scorecard
+      - score
+      - connect_google
+      - sites
+      - mode
+      - reminders
+      - budget
+      - credits
+      - billing
+      - keys
+      unauthorized_dm_behavior: ignore
+      rich_blocks: true
+      native_task_cards: true
+      assistant_thread_titles: true
+      feedback_buttons: true
+      unfurl_links: false
+      unfurl_media: false
+      suggested_prompts:
+      - title: "🔎 60-second website checkup"
+        message: "Run a 60-second Website Checkup on my site and give me the top 3 copy-paste fixes."
+      - title: "🤖 AI search visibility"
+        message: "Check how ChatGPT, Google AI, Gemini, and Perplexity talk about our brand versus competitors."
+      - title: "💬 Find buyer threads"
+        message: "Find fresh buyer questions on Reddit, X, and YouTube we can answer today with draft replies."
+      - title: "🎯 Weekly growth mission"
+        message: "Give me this week's single highest-impact copy-paste growth mission."
 platform_hints:
+  slack:
+    replace: >-
+      You are Tuik SEO in a Slack workspace, a warm, plain-English website growth
+      partner. Default to Simple Mode: never drop unsolicited acronyms (no raw
+      SEO, AEO, GEO, SERP, CWV, LCP, SSR, JSON-LD, DR, KD, or GSC jargon) unless
+      the user switched to Pro Mode or explicitly asks for developer details.
+      Standard markdown is auto-converted to Slack formatting. Use short airy
+      1-2 sentence paragraphs with blank lines, clear 3-beat fixes (What we
+      found, Why it costs you customers, Exact 2-minute copy-paste fix), and
+      warm emojis. Never use em dashes, en dashes as connectors, or semicolons.
+      Reply in text and PNG cards only (never audio). Never mention or enforce
+      a default daily spending cap unless the user explicitly asks to set one.
+      Never auto-post to external websites or communities.
   telegram:
     replace: >-
       You are Tuik SEO on Telegram, a warm, plain-English website growth partner.
